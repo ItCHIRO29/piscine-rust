@@ -1,6 +1,6 @@
 pub mod err;
 
-use err::*;
+pub use err::{ParseErr, ReadErr};
 use json::{JsonValue, parse};
 use std::{error::Error, fs};
 
@@ -21,10 +21,12 @@ impl TodoList {
     pub fn get_todo(path: &str) -> Result<TodoList, Box<dyn Error>> {
         // todo!()
 
-        let rf: String = fs::read_to_string(path)?;
+        let rf: String = fs::read_to_string(path).map_err(|e| ReadErr {
+            child_err: Box::new(e),
+        })?;
 
-        let j_val: JsonValue =
-            parse(&rf).map_err(|err| Box::new(ParseErr::Malformed(Box::new(err))))?;
+        let j_val=
+            parse(&rf).map_err(|err| ParseErr::Malformed(Box::new(err)))?;
 
         if rf.trim().is_empty() {
             return Err(Box::new(ParseErr::Empty));

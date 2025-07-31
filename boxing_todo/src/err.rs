@@ -7,10 +7,10 @@ pub enum ParseErr {
 
 impl Display for ParseErr {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            ParseErr::Empty => write!(f, "Failed to parse todo file"),
-            ParseErr::Malformed(val) => write!(f, "Failed to parse todo file"),
-        }
+        // match self {
+        write!(f, "Failed to parse todo file")
+        // ParseErr::Malformed(val) => write!(f, "Failed to parse todo file"),
+        // }
     }
 }
 
@@ -19,8 +19,8 @@ impl Error for ParseErr {
     fn source(&self) -> Option<&(dyn Error + 'static)> {
         // Some(&*self.child_err)
         match self {
-            ParseErr::Empty => return None,
-            ParseErr::Malformed(_err) => return Some(self),
+            ParseErr::Empty => None,
+            _ => Some(self),
         }
     }
 }
@@ -32,13 +32,13 @@ pub struct ReadErr {
 
 impl Display for ReadErr {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "Read error caused by: {}", self.child_err)
+        write!(f, "Failed to read todo file")
     }
 }
 
 impl Error for ReadErr {
     // todo!()
     fn source(&self) -> Option<&(dyn Error + 'static)> {
-        Some(&*self.child_err)
+        Some(self.child_err.as_ref())
     }
 }
