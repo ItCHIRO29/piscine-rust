@@ -1,8 +1,8 @@
-mod err;
+pub mod err;
 
-use std::{error::Error, fs};
-
+use err::*;
 use json::{JsonValue, parse};
+use std::{error::Error, fs};
 
 #[derive(Debug, Eq, PartialEq, Clone)]
 pub struct Task {
@@ -24,10 +24,10 @@ impl TodoList {
         let rf: String = fs::read_to_string(path)?;
 
         let j_val: JsonValue =
-            parse(&rf).map_err(|err| Box::new(err::ParseErr::Malformed(Box::new(err))))?;
+            parse(&rf).map_err(|err| Box::new(ParseErr::Malformed(Box::new(err))))?;
 
         if rf.trim().is_empty() {
-            return Err(Box::new(err::ParseErr::Empty));
+            return Err(Box::new(ParseErr::Empty));
         }
         // println!("path = {path} , rf ==> {:?}", rf);
         let title = &j_val["title"];
@@ -44,7 +44,7 @@ impl TodoList {
         // println!("title is  = {}", title);
         // println!("tasks is  = {:#?}", tsk);
         if tsk.is_empty() {
-            return Err(Box::new(err::ParseErr::Empty));
+            return Err(Box::new(ParseErr::Empty));
         }
         let mut final_tsk: Vec<Task> = vec![];
         for t in tsk.members() {
