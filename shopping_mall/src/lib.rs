@@ -24,26 +24,27 @@ pub fn biggest_store(m: &Mall) -> (&String, &Store) {
 
     res.expect("No stores found in mall")
 }
-
 pub fn highest_paid_employee(m: &Mall) -> Vec<(&String, &Employee)> {
-    let mut all: Vec<(&String, &Employee)> = vec![];
-    let mut max_salary = 0.0;
+    let all_employees: Vec<(&String, &Employee)> = m
+        .floors
+        .iter()
+        .flat_map(|(_, floor)| floor.stores.iter())
+        .flat_map(|(_, store)| store.employees.iter())
+        .map(|(name, emp)| (name, emp))
+        .collect();
 
-    for floor in m.floors.values() {
-        for (store_name, store) in floor.stores.iter() {
-            for employee in &store.employees {
-                if employee.1.salary > max_salary {
-                    max_salary = employee.1.salary;
-                    all.clear();
-                    all.push((store_name, employee.1));
-                } else if employee.1.salary == max_salary {
-                    all.push((store_name, employee.1));
-                }
-            }
-        }
+    if let Some(max_salary) = all_employees
+        .iter()
+        .map(|(_, e)| e.salary)
+        .max_by(|a, b| a.partial_cmp(b).unwrap())
+    {
+        all_employees
+            .into_iter()
+            .filter(|(_, e)| e.salary == max_salary)
+            .collect()
+    } else {
+        Vec::new()
     }
-
-    all
 }
 
 pub fn nbr_of_employees(m: &Mall) -> usize {
