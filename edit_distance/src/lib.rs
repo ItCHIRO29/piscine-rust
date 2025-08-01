@@ -1,3 +1,5 @@
+#[allow(dead_code)]
+
 pub fn edit_distance(source: &str, target: &str) -> usize {
     let x = source.len();
     let y = target.len();
@@ -37,7 +39,7 @@ pub fn edit_distance(source: &str, target: &str) -> usize {
                 // if replace < min_c {
                 //     min_c = replace;
                 // }
-                min_c = std::cmp::min(insert , std::cmp::min(delete, replace));
+                min_c = std::cmp::min(insert, std::cmp::min(delete, replace));
                 // min_c.min(insert, delete.min(replace));
                 dp[i][j] = min_c + 1;
             }
