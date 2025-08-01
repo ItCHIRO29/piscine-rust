@@ -1,10 +1,10 @@
 use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
 pub mod boss;
-pub mod members;
+pub mod member;
 
 pub use boss::Boss;
-pub use members::{Member, Role};
+pub use member::{Member, Role};
 
 #[derive(Debug, PartialEq)]
 pub struct Mob {
