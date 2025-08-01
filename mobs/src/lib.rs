@@ -1,1 +1,2 @@
-pub mod mobs;
+mod mobs;
+pub use mobs::*;
