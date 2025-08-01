@@ -1,5 +1,5 @@
 pub mod mobs;
-use mobs::*;
+pub use mobs::*;
 use std::collections::{HashMap, HashSet};
 
 fn main() {
