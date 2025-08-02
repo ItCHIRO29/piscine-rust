@@ -1,38 +1,16 @@
 pub fn num_to_ordinal(x: u32) -> String {
-    let arr = Vec::from(x.to_string());
-    let mut res = String::new();
-    //println!("arr = {:?}", arr);
-    match x {
-        10..19 => {
-            let temp = x.to_string() + "th";
-            res.push_str(&temp);
-            return res;
-        },
-        _ => {}
+    let place = x % 10;
+    let temp = x.to_string(); 
+    if temp.ends_with("11") || temp.ends_with("12") || temp.ends_with("13") {
+        return x.to_string() + "th";
     }
-    for i in 0..arr.len() {
-        let c = arr[arr.len() - 1] as char;
-        //println!("arr = {}", c);
-        res.push_str(&x.to_string());
-        match c {
-            '1' => {
-                res.push_str("st");
-                break;
-            }
-            '2' => {
-                res.push_str("nd");
-                break;
-            }
-            '3' => {
-                res.push_str("rd");
-                break;
-            }
-            _ => {
-                // res.push(arr[i] as char);
-                res.push_str("th");
-                break;
-            }
-        }
+
+    if place == 1 {
+        return x.to_string() + "st";
+    } else if place == 2 {
+        return x.to_string() + "nd";
+    } else if place == 3 {
+        return x.to_string() + "rd";
     }
-    res
+    x.to_string() + "th"
 }
