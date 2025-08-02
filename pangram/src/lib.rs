@@ -1,13 +1,14 @@
-use std::collections::HashMap;
+use std::collections::HashSet;
 
 pub fn is_pangram(s: &str) -> bool {
     // todo!()
-    let mut map = HashMap::new();
+    let mut map = HashSet::new();
     for c in s.chars() {
         if c.is_ascii_alphabetic() {
-            *map.entry(c).or_insert(0) += 1;
+            let c1 = c.to_ascii_lowercase();
+            map.insert(c1);
         }
     }
-    // println!("map = {:#?} , len = {}", map , map.len());
+    println!("map = {:#?} , len = {}", map, map.len());
     map.len() == 26
 }
