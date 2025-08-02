@@ -3,7 +3,7 @@ pub fn get_diamond(c: char) -> Vec<String> {
     let mut v = vec![];
     let len = c as u8 - b'A';
     // println!("index = {}", len);
-    if len <= 1 {
+    if len <= 0 {
         v.push(c.to_string());
         return v
     }
@@ -20,7 +20,7 @@ pub fn get_diamond(c: char) -> Vec<String> {
         // }
         // break
     }
-    for i in (0..(len + 1)).rev() {
+    for i in (0..(len)).rev() {
         // res.push(c);
         let mut temp: Vec<_> = vec![' '; (len * 2 + 1) as usize];
         let ch = i as u8 + b'A';
