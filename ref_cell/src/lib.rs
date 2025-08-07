@@ -1,9 +1,10 @@
+pub mod messenger;
 use std::{cell::RefCell, rc::Rc};
 
 #[derive(Debug, Clone, PartialEq)]
 
 pub struct Tracker {
-    pub messages: RefCell<Vec<String>>,
+    pub messages: Rc<RefCell<Vec<String>>>,
     pub value: Rc<usize>,
     pub max: Rc<usize>,
 }
@@ -11,7 +12,7 @@ pub struct Tracker {
 impl Tracker {
     pub fn new(max: usize) -> Self {
         Tracker {
-            messages: RefCell::new(vec![]),
+            messages: Rc::new(RefCell::new(vec![])),
             value: Rc::new(0),
             max: Rc::new(max),
         }
@@ -21,20 +22,30 @@ impl Tracker {
         let current = Rc::strong_count(&value);
         let percentage = (current * 100) / *self.max;
 
-        if percentage >= 100 {
+        // if percentage >= 100 {
+        // self.messages
+        // .borrow_mut()
+        // .push("Error: you are over your quota!".to_string());
+        // }
+        if percentage >= 70 {
+            self.messages.borrow_mut().push(format!(
+                "Warning: you have used up over {percentage}% of your quota!"
+            ));
+        } else if current > *self.max {
             self.messages
                 .borrow_mut()
-                .push("Error: you are over your quota!".to_string());
-        } else if percentage >= 70 {
-            self.messages.borrow_mut().push("Warning: you have used up over {percentage}% of your quota! Proceeds with precaution".to_string()) ;
+                .push(format!("Error: You can't go over your quota!"));
         }
     }
-    pub fn peek(&self, _value: &Rc<i32>) {
+    pub fn peek(&self, value: &Rc<i32>) {
         // // todo!()
-        // let current = Rc::strong_count(value);
-        // let percentage = (current * 100) / *self.max;
-        self.messages
-            .borrow_mut()
-            .push("Info: you are using up to {percentage}% of your quota".to_string());
+        let current = Rc::strong_count(&value);
+        let percentage = (current * 100) / *self.max;
+        if current > *self.max {
+            self.messages.borrow_mut().push(format!(
+                "Info: you are using up to {}% of your quota",
+                percentage,
+            ));
+        }
     }
 }
