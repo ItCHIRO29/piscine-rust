@@ -67,8 +67,8 @@ pub struct Vector<T: Scalar>(pub Vec<T>);
 // use std::ops::{Add, Mul};
 
 impl<T: Scalar + Add<Output = T> + Clone> Add for Vector<T> {
-    type Output = Vector<T>;
-    fn add(self, other: Self) -> Self::Output {
+    type Output = Option<Vector<T>>;
+    fn add(self, other: Self) -> Option<Vector<T>> {
         if self.0.len() != other.0.len() {
             panic!("not same length!")
         }
@@ -78,7 +78,7 @@ impl<T: Scalar + Add<Output = T> + Clone> Add for Vector<T> {
             let b = other.0[i].clone();
             res.push(a + b);
         }
-        Vector(res)
+        Some(Vector(res))
     }
 }
 
