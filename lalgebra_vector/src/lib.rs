@@ -70,7 +70,7 @@ impl<T: Scalar + Add<Output = T> + Clone> Add for Vector<T> {
     type Output = Option<Vector<T>>;
     fn add(self, other: Self) -> Option<Vector<T>> {
         if self.0.len() != other.0.len() {
-            panic!("not same length!")
+            return None;
         }
         let mut res = vec![];
         for i in 0..self.0.len() {
