@@ -5,5 +5,5 @@ edition = "2024"
 
 [dependencies]
 chrono = "0.4.41"
-fs = "0.0.5"
-json = "0.12"
+json = "0.12.4"
+
