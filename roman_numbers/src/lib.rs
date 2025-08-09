@@ -62,10 +62,12 @@ impl From<u32> for RomanNumber {
             res.push(C);
             res.push(D);
             num -= 400;
-        } else if num >= 100 {
+        }
+        while num >= 100 {
             res.push(C);
             num -= 100;
-        } else if num >= 90 {
+        }
+        if num >= 90 {
             res.push(X);
             res.push(C);
             num -= 90;
