@@ -1,5 +1,5 @@
 // use lalgebra_scalar::Scalar;
-use std::ops::{Add, Div, Mul, Sub};
+pub use std::ops::{Add, Div, Mul, Sub};
 pub trait Scalar: Add + Div + Sub + Mul + std::marker::Sized + Clone {
     type Item;
     fn zero() -> Self::Item;
