@@ -4,8 +4,6 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-lib = "0.0.1"
-[dependencies]
 lalgebra_scalar = {path = "../quest 8/lalgebra_scalar"}
 lalgebra_vector = {path = "../quest 8/lalgebra_vector"}
 matrix = {path = "../matrix"}
