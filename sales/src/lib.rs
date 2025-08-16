@@ -42,7 +42,7 @@ impl Cart {
         let discount_amount = total_before - discounted_total;
         // println!("discount amount = {}", discount_amount);
 
-        let final_prices: Vec<f32> = prices
+        let mut final_prices: Vec<f32> = prices
             .iter()
             .map(|&price| {
                 let share = (price / total_before) * discount_amount;
@@ -52,6 +52,7 @@ impl Cart {
             .collect();
 
         self.receipt = final_prices.clone();
+        final_prices.sort_by(|a, b| a.partial_cmp(b).unwrap());
         final_prices
     }
 }
