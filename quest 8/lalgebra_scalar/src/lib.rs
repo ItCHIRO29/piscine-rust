@@ -1,5 +1,7 @@
 use std::ops::{Add, Div, Mul, Sub};
-pub trait Scalar: Add + Div + Sub + Mul + std::marker::Sized + Clone {
+pub trait Scalar:
+    Add + Div + Sub + Mul + std::marker::Sized + Clone + PartialEq + Copy + PartialOrd
+{
     type Item;
     fn zero() -> Self::Item;
     fn one() -> Self::Item;
@@ -57,5 +59,14 @@ impl Scalar for f64 {
     }
     fn one() -> Self::Item {
         1 as f64
+    }
+}
+impl Scalar for usize {
+    type Item = usize;
+    fn zero() -> Self::Item {
+        0 as usize
+    }
+    fn one() -> Self::Item {
+        1 as usize
     }
 }
