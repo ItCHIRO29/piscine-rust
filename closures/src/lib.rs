@@ -1,8 +1,8 @@
 pub fn first_fifty_even_square() -> Vec<i32> {
     let mut res = Vec::new();
     // for i in 0.. {
-    let mut i = 0;
-    while i <= 102 {
+    let mut i = 2;
+    while i <= 100 {
         if i % 2 == 0 {
             res.push(i * i);
             if res.len() == 50 {
