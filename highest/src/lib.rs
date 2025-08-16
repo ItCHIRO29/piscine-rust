@@ -1,4 +1,4 @@
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Numbers<'a> {
     numbers: &'a [u32],
 }
@@ -25,16 +25,16 @@ impl<'a> Numbers<'a> {
     }
 
     pub fn highest_three(&self) -> Vec<u32> {
-        let mut v = self.numbers.to_vec();
-        let mut res = Vec::new();
-        v.sort_by(|a, b| a.cmp(b));
-        if v.len() >= 3 {
-            // res = v;
-            res.push(v[v.len()-1]);
-            res.push(v[v.len()-2]);
-            res.push(v[v.len()-3]);
+        let mut res: Vec<u32> = Vec::new();
+        let mut ord = self.numbers.to_owned();
+        ord.sort_by(|a, b| b.cmp(a));
+        if ord.len() >= 3 {
+            // res = ord[0..4].to_vec();
+            res.push(ord[0]);
+            res.push(ord[1]);
+            res.push(ord[2]);
         } else {
-            res = v;
+            res = ord.to_vec();
         }
         res
     }
