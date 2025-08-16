@@ -1,4 +1,4 @@
-use crate::RomanDigit::*;
+pub use crate::RomanDigit::*;
 
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
 pub enum RomanDigit {
@@ -13,7 +13,7 @@ pub enum RomanDigit {
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct RomanNumber(pub Vec<RomanDigit>);
+pub struct RomanNumber(pub Vec<RomanDigit>, pub u32);
 
 impl From<u32> for RomanDigit {
     fn from(input: u32) -> Self {
@@ -45,7 +45,7 @@ impl From<u32> for RomanNumber {
         // println!("num = {}", num);
         let mut res = vec![];
         if num == 0 {
-            return RomanNumber(vec![Nulla]);
+            return RomanNumber(vec![Nulla], 0);
         }
         while num >= 1000 {
             res.push(M);
@@ -104,6 +104,14 @@ impl From<u32> for RomanNumber {
         // _ => panic!("Invalid digit or something"),
         // }
 
-        RomanNumber(res)
+        RomanNumber(res, num)
+    }
+}
+
+impl Iterator for RomanNumber {
+    type Item = RomanNumber;
+    fn next(&mut self) -> Option<Self::Item> {
+        self.1 += 1;
+        Some(RomanNumber::from(self.1))
     }
 }
