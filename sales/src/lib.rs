@@ -29,31 +29,21 @@ impl Cart {
         }
     }
     pub fn generate_receipt(&mut self) -> Vec<f32> {
-        let prices = self.receipt.clone();
-        let total_before: f32 = prices.iter().sum();
+        let prices = &mut self.receipt;
+        let discouted = self.items.len() / 3;
+        prices.sort_by(|a, b| a.partial_cmp(b).unwrap());
 
-        let mut sorted_prices = prices.clone();
-        sorted_prices.sort_by(|a, b| a.partial_cmp(b).unwrap());
-        let discount_count = sorted_prices.len() / 3;
-        // println!("discount = {}", discount_count);
-        let discounted_total: f32 = sorted_prices.iter().skip(discount_count).sum();
-        // println!("discount total = {}", discounted_total);
+        let v: Vec<f32> = prices[discouted..].to_vec();
 
-        let discount_amount = total_before - discounted_total;
-        // println!("discount amount = {}", discount_amount);
+        let discount_per: f32 =
+            (v.iter().sum::<f32>() * 100.0) as f32 / prices.iter().sum::<f32>() as f32;
 
-        let  final_prices: Vec<f32> = prices
+        self.receipt = prices
             .iter()
-            .map(|&price| {
-                let share = (price / total_before) * discount_amount;
-                // println!("share = {} && final = {}", share, price - share);
-                truncate_to_2_digits(price - share)
-            })
-            .collect();
+            .map(|price| truncate_to_2_digits(price * discount_per / 100.0))
+            .collect::<Vec<f32>>();
 
-        self.receipt = final_prices.clone();
-        //final_prices.sort_by(|a, b| a.partial_cmp(b).unwrap());
-        final_prices
+        self.receipt.clone()
     }
 }
 
