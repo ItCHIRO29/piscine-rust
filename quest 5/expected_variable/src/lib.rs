@@ -1,5 +1,5 @@
 pub use convert_case::*;
-pub use edit_distance::edit_distance;
+use edit_distance::edit_distance;
 
 pub fn expected_variable(original: &str, expected: &str) -> Option<String> {
     let input1 = original.to_lowercase();
